@@ -1,0 +1,16 @@
+# Python bytecode caching
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# secrets
+.env
+secret_key.txt
+
+# Database
+/rabbitmq_data/
+
+# IDE settings
+.vscode/
+.idea/

@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: gestor_rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      - RABBITMQ_DEFAULT_USER=${rabbitMqUser}
+      - RABBITMQ_DEFAULT_PASS=${rabbitMqPassword}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - red-arquitectura
+
+  api-service:
+    build: .
+    container_name: api_microservicio
+    ports:
+      - "8000:8000"
+    depends_on:
+      - rabbitmq
+    environment:
+      - RABBITMQHOST=${rabbitMqHost}
+      - RABBITMQUSER=${rabbitMqUser}
+      - RABBITMQPASSWORD=${rabbitMqPassword}
+      - QUEUENAME=${queueName}
+    networks:
+      - red-arquitectura
+
+networks:
+  red-arquitectura:
+    driver: bridge
+
+volumes:
+  rabbitmq_data:

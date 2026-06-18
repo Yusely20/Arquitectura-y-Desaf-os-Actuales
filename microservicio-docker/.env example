@@ -1,0 +1,4 @@
+rabbitMqHost=rabbitmq
+rabbitMqUser=YOUR_USER_HERE
+rabbitMqPassword=YOUR_PASSWORD_HERE
+queueName=mensajes_saludos
